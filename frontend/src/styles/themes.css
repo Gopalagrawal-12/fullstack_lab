@@ -1,0 +1,84 @@
+/* Theme 1: Apex Telemetry (Default — Obsidian Asphalt + Pit Gold + Crisp Telemetry White) */
+:root,
+:root[data-theme='night'] {
+  --color-bg: #090c12;
+  --color-surface: #121824;
+  --color-surface-elev: #1b2436;
+  --color-correct: #f8fafc; /* ~17.5:1 against bg */
+  --color-pending: #9fb0c7; /* ~7.3:1 against surface */
+  --color-pending-muted: #70829d;
+  --color-error: #ff4d6d; /* ~5.2:1 against surface */
+  --color-error-raw: #f43f5e;
+  --color-accent: #facc15;
+  --color-accent-ink: #0b0e14; /* ~13.8:1 against pit gold */
+  --color-ok: #10b981;
+  --color-drs: #38bdf8;
+  --color-hairline: rgba(248, 250, 252, 0.16);
+  --color-hairline-strong: rgba(250, 204, 21, 0.44);
+  --color-grid-tick: rgba(250, 204, 21, 0.045);
+  --grain-opacity: 0.025;
+  --hairline-width: 1px;
+}
+
+/* Theme 2: Papaya GP (McLaren-inspired Racing Papaya + Graphite Charcoal) */
+:root[data-theme='papaya'] {
+  --color-bg: #0a0d12;
+  --color-surface: #141923;
+  --color-surface-elev: #1e2535;
+  --color-correct: #f8fafc;
+  --color-pending: #a1b0c6; /* >= 7.1:1 against surface */
+  --color-pending-muted: #728099;
+  --color-error: #ff4d6d;
+  --color-error-raw: #f43f5e;
+  --color-accent: #ff7a1a;
+  --color-accent-ink: #090b10; /* >= 7.5:1 against papaya */
+  --color-ok: #22c55e;
+  --color-drs: #38bdf8;
+  --color-hairline: rgba(248, 250, 252, 0.16);
+  --color-hairline-strong: rgba(255, 122, 26, 0.44);
+  --color-grid-tick: rgba(255, 122, 26, 0.045);
+  --grain-opacity: 0.025;
+  --hairline-width: 1px;
+}
+
+/* Theme 3: Paper Timing (Warm off-white paddock timing sheet, deep telemetry teal ink) */
+:root[data-theme='paper'] {
+  --color-bg: #f6f3ec;
+  --color-surface: #eae5d8;
+  --color-surface-elev: #e0dacb;
+  --color-correct: #0f172a;
+  --color-pending: #475569; /* >= 5.6:1 against surface */
+  --color-pending-muted: #64748b;
+  --color-error: #b91c36;
+  --color-error-raw: #b91c36;
+  --color-accent: #006d77;
+  --color-accent-ink: #ffffff; /* >= 5.9:1 */
+  --color-ok: #047857;
+  --color-drs: #6d28d9;
+  --color-hairline: rgba(15, 23, 42, 0.18);
+  --color-hairline-strong: rgba(0, 109, 119, 0.42);
+  --color-grid-tick: rgba(15, 23, 42, 0.05);
+  --grain-opacity: 0.02;
+  --hairline-width: 1px;
+}
+
+/* Theme 4: High Contrast (Pure black/white, signal yellow accent, thicker hairlines, no grain) */
+:root[data-theme='contrast'] {
+  --color-bg: #000000;
+  --color-surface: #0a0d12;
+  --color-surface-elev: #141820;
+  --color-correct: #ffffff;
+  --color-pending: #c5cedc;
+  --color-pending-muted: #9ca3af;
+  --color-error: #ff5c77;
+  --color-error-raw: #ff5c77;
+  --color-accent: #facc15;
+  --color-accent-ink: #000000;
+  --color-ok: #4ade80;
+  --color-drs: #38bdf8;
+  --color-hairline: rgba(255, 255, 255, 0.44);
+  --color-hairline-strong: rgba(250, 204, 21, 0.85);
+  --color-grid-tick: rgba(255, 255, 255, 0.08);
+  --grain-opacity: 0;
+  --hairline-width: 2px;
+}

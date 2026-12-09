@@ -1,0 +1,65 @@
+{
+  "vectors": [
+    {
+      "name": "Neha",
+      "mode": "QUOTES",
+      "stopOnError": true,
+      "text": "The pit wall lights out sequence demands absolute calm at two hundred words per minute while every keystroke telemetry packet locks your apex line into the timing tower without hesitation or wasted motion across the main straight.",
+      "expected": {
+        "correctKeystrokes": 230,
+        "errorKeystrokes": 9,
+        "totalKeystrokes": 239,
+        "backspaces": 9,
+        "uncorrectedErrors": 0,
+        "grossWpm": 67.98,
+        "netWpm": 67.98,
+        "displayWpm": 68,
+        "accuracy": 96.2,
+        "finishT": 40600
+      }
+    },
+    {
+      "name": "CodeModeStopOnErrorDisabled",
+      "mode": "CODE",
+      "stopOnError": false,
+      "text": "const lap = (v) => {\n  return v * 2;\n};",
+      "keys": [
+        { "k": "c", "t": 100 }, { "k": "o", "t": 200 }, { "k": "n", "t": 300 },
+        { "k": "x", "t": 400 }, { "k": "t", "t": 500 }, { "k": " ", "t": 600 },
+        { "k": "l", "t": 700 }, { "k": "a", "t": 800 }, { "k": "p", "t": 900 },
+        { "k": " ", "t": 1000 }, { "k": "=", "t": 1100 }, { "k": " ", "t": 1200 },
+        { "k": "(", "t": 1300 }, { "k": "v", "t": 1400 }, { "k": ")", "t": 1500 },
+        { "k": " ", "t": 1600 }, { "k": "=", "t": 1700 }, { "k": ">", "t": 1800 },
+        { "k": " ", "t": 1900 }, { "k": "{", "t": 2000 }, { "k": "Enter", "t": 2100 },
+        { "k": "r", "t": 2200 }, { "k": "e", "t": 2300 }, { "k": "t", "t": 2400 },
+        { "k": "u", "t": 2500 }, { "k": "r", "t": 2600 }, { "k": "n", "t": 2700 },
+        { "k": " ", "t": 2800 }, { "k": "v", "t": 2900 }, { "k": " ", "t": 3000 },
+        { "k": "*", "t": 3100 }, { "k": " ", "t": 3200 }, { "k": "2", "t": 3300 },
+        { "k": ";", "t": 3400 }, { "k": "Enter", "t": 3500 }, { "k": "}", "t": 3600 },
+        { "k": ";", "t": 3700 }
+      ]
+    },
+    {
+      "name": "CodeAutoIndent",
+      "mode": "CODE",
+      "stopOnError": true,
+      "text": "if (ok) {\n    go();\n}",
+      "keys": [
+        { "k": "i", "t": 150 }, { "k": "f", "t": 260 }, { "k": " ", "t": 340 },
+        { "k": "(", "t": 450 }, { "k": "o", "t": 550 }, { "k": "k", "t": 650 },
+        { "k": ")", "t": 760 }, { "k": " ", "t": 840 }, { "k": "{", "t": 950 },
+        { "k": "Enter", "t": 1100 },
+        { "k": "g", "t": 1220 }, { "k": "o", "t": 1320 }, { "k": "(", "t": 1440 },
+        { "k": ")", "t": 1550 }, { "k": ";", "t": 1650 }, { "k": "Enter", "t": 1800 },
+        { "k": "}", "t": 1950 }
+      ]
+    },
+    {
+      "name": "ZeroKeystrokeDNF",
+      "mode": "QUOTES",
+      "stopOnError": true,
+      "text": "Simple text that was never typed at all.",
+      "keys": []
+    }
+  ]
+}

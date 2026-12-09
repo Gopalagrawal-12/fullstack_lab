@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "TypeRace Pit Wall API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health & Ready",
+      "item": [
+        { "name": "GET /health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "GET /ready", "request": { "method": "GET", "url": "{{baseUrl}}/ready" } }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "POST /auth/register", "request": { "method": "POST", "url": "{{baseUrl}}/auth/register" } },
+        { "name": "POST /auth/login", "request": { "method": "POST", "url": "{{baseUrl}}/auth/login" } },
+        { "name": "POST /auth/guest", "request": { "method": "POST", "url": "{{baseUrl}}/auth/guest" } },
+        { "name": "POST /auth/refresh", "request": { "method": "POST", "url": "{{baseUrl}}/auth/refresh" } },
+        { "name": "GET /auth/me", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/me" } },
+        { "name": "POST /auth/claim", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/claim" } }
+      ]
+    },
+    {
+      "name": "Texts, Rooms, Races & Leaderboard",
+      "item": [
+        { "name": "GET /home/summary", "request": { "method": "GET", "url": "{{baseUrl}}/home/summary?mode=QUOTES" } },
+        { "name": "GET /texts", "request": { "method": "GET", "url": "{{baseUrl}}/texts?mode=QUOTES" } },
+        { "name": "POST /texts", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/texts" } },
+        { "name": "POST /rooms", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/rooms" } },
+        { "name": "GET /leaderboard", "request": { "method": "GET", "url": "{{baseUrl}}/leaderboard?period=daily&mode=QUOTES" } }
+      ]
+    },
+    {
+      "name": "Admin Stewards",
+      "item": [
+        { "name": "GET /admin/flags", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/flags?status=OPEN" } },
+        { "name": "GET /admin/metrics", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/metrics" } }
+      ]
+    }
+  ]
+}

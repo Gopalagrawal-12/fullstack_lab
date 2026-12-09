@@ -1,0 +1,14 @@
+:root {
+  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Impact', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Consolas', 'Courier New', monospace;
+
+  --notch-sm: 6px;
+  --notch-md: 10px;
+  --notch-lg: 14px;
+
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-caret: 70ms;
+  --dur-flip: 180ms;
+
+  --typing-font-size: 24px;
+}

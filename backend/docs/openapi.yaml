@@ -1,0 +1,90 @@
+openapi: 3.0.3
+info:
+  title: TypeRace Pit Wall API
+  version: 1.0.0
+  description: Authoritative multiplayer typing arena API (/api/v1).
+servers:
+  - url: http://localhost:4000/api/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ErrorEnvelope:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details: { type: object }
+paths:
+  /health:
+    get: { summary: Liveness check, responses: { '200': { description: OK } } }
+  /ready:
+    get: { summary: MongoDB readiness check, responses: { '200': { description: Ready }, '503': { description: Not Ready } } }
+  /auth/register:
+    post: { summary: Register RACER account, responses: { '201': { description: Created }, '409': { description: Conflict } } }
+  /auth/login:
+    post: { summary: Login account, responses: { '200': { description: OK }, '401': { description: Unauthenticated }, '403': { description: Banned } } }
+  /auth/guest:
+    post: { summary: Issue ephemeral GUEST JWT, responses: { '201': { description: Created } } }
+  /auth/refresh:
+    post: { summary: Rotate refresh cookie and issue new access JWT, responses: { '200': { description: OK }, '401': { description: Unauthenticated } } }
+  /auth/logout:
+    post: { summary: Revoke refresh token family, responses: { '200': { description: OK } } }
+  /auth/me:
+    get: { security: [{ bearerAuth: [] }], summary: Current user profile, responses: { '200': { description: OK } } }
+  /auth/claim:
+    post: { security: [{ bearerAuth: [] }], summary: Claim guest race result, responses: { '200': { description: Claimed }, '403': { description: GUEST_NOT_ALLOWED } } }
+  /users/{username}/stats:
+    get: { summary: Public driver KPIs and trends, responses: { '200': { description: OK }, '404': { description: Not Found } } }
+  /users/{username}/races:
+    get: { summary: Paginated race history, responses: { '200': { description: OK } } }
+  /users/me/weak-keys:
+    get: { security: [{ bearerAuth: [] }], summary: Keystroke error heatmap stats, responses: { '200': { description: OK } } }
+  /users/me/personal-bests:
+    get: { security: [{ bearerAuth: [] }], summary: Personal bests list, responses: { '200': { description: OK } } }
+  /users/me/settings:
+    patch: { security: [{ bearerAuth: [] }], summary: Update theme/font/sound/calm settings, responses: { '200': { description: OK } } }
+  /texts:
+    get: { summary: List ACTIVE text metadata only (no body), responses: { '200': { description: OK } } }
+    post: { security: [{ bearerAuth: [] }], summary: Submit PENDING text (RACER), responses: { '201': { description: Submitted }, '409': { description: Duplicate } } }
+  /texts/mine:
+    get: { security: [{ bearerAuth: [] }], summary: Current user's submitted texts, responses: { '200': { description: OK } } }
+  /rooms:
+    post: { security: [{ bearerAuth: [] }], summary: Create private room (RACER), responses: { '201': { description: Created } } }
+  /rooms/{code}:
+    get: { security: [{ bearerAuth: [] }], summary: Room metadata without text, responses: { '200': { description: OK }, '404': { description: ROOM_NOT_FOUND } } }
+  /races/{id}:
+    get: { summary: Race results (breakdown/reasons for owner/ADMIN only), responses: { '200': { description: OK } } }
+  /races/{id}/replay/{userId}:
+    get: { security: [{ bearerAuth: [] }], summary: Keystroke replay + trackProfile + summary (owner/ADMIN), responses: { '200': { description: OK }, '403': { description: Forbidden } } }
+  /leaderboard:
+    get: { summary: D10 ranked leaderboard, responses: { '200': { description: OK } } }
+  /leaderboard/me:
+    get: { security: [{ bearerAuth: [] }], summary: Caller rank and neighbors, responses: { '200': { description: OK } } }
+  /home/summary:
+    get: { summary: Live racers count and todayTop5 per mode, responses: { '200': { description: OK } } }
+  /admin/texts:
+    get: { security: [{ bearerAuth: [] }], summary: Admin texts queue, responses: { '200': { description: OK } } }
+    post: { security: [{ bearerAuth: [] }], summary: Admin create active text, responses: { '201': { description: Created } } }
+  /admin/texts/{id}:
+    patch: { security: [{ bearerAuth: [] }], summary: Approve/disable/edit text, responses: { '200': { description: OK } } }
+  /admin/flags:
+    get: { security: [{ bearerAuth: [] }], summary: List anti-cheat flags, responses: { '200': { description: OK } } }
+  /admin/flags/{id}:
+    get: { security: [{ bearerAuth: [] }], summary: Flag detail with replay + trackProfile + breakdown, responses: { '200': { description: OK } } }
+    patch: { security: [{ bearerAuth: [] }], summary: Confirm or dismiss flag, responses: { '200': { description: OK } } }
+  /admin/users:
+    get: { security: [{ bearerAuth: [] }], summary: Search users, responses: { '200': { description: OK } } }
+  /admin/users/{id}:
+    patch: { security: [{ bearerAuth: [] }], summary: Ban or unban user, responses: { '200': { description: OK }, '403': { description: SELF_BAN_FORBIDDEN / LAST_ADMIN_FORBIDDEN } } }
+  /admin/rooms:
+    get: { security: [{ bearerAuth: [] }], summary: Live room telemetry, responses: { '200': { description: OK } } }
+  /admin/metrics:
+    get: { security: [{ bearerAuth: [] }], summary: Server latency, event-loop, memory metrics, responses: { '200': { description: OK } } }

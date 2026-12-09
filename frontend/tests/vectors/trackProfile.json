@@ -1,0 +1,16 @@
+{
+  "vectors": [
+    { "mode": "QUOTES", "text": "The straightaway rewards calm breathing while the tight chicane ahead demands crisp placement on every keystroke." },
+    { "mode": "QUOTES", "text": "Precision without rhythm breaks down under pressure; rhythm without precision slides wide off the racing line." },
+    { "mode": "QUOTES", "text": "Five red lights hold the entire paddock in silence until the final lamp vanishes and forty cars surge forward." },
+    { "mode": "CODE", "text": "function clamp(val, min, max) {\n  return Math.max(min, Math.min(max, val));\n}" },
+    { "mode": "CODE", "text": "const regex = /^(?=.*[A-Z])(?=.*\\d)[A-Za-z0-9_!@#$%^&*]{8,32}$/;\nexport const ok = (s) => regex.test(s);" },
+    { "mode": "CODE", "text": "for (let i = 0; i < items.length; i += 1) {\n  acc += items[i].weight ?? 0;\n}" },
+    { "mode": "HINGLISH", "text": "Bhai aaj ke final race mein bilkul steady haath rakhna hai warna last corner par pura lap kharab ho jayega." },
+    { "mode": "HINGLISH", "text": "Chai pee ke keyboard pe baithe hain aur aaj leaderboard ke top five mein apna naam pakka likhna hai yaar." },
+    { "mode": "HINGLISH", "text": "Tez chalne se zyada zaroori hai ki ek bhi galat button na dabe jab timer zero pe aaye aur lights band ho." },
+    { "mode": "NUMBERS", "text": "Sector 1: 24.819s | Sector 2: 31.045s | Sector 3: 19.662s | Trap Speed: 328.4 km/h | Fuel: 104.2 kg." },
+    { "mode": "NUMBERS", "text": "4829 1039 5847 2210 9938 4012 7751 8392 6104 3375 9082 1456 7721 6640 3189 5502." },
+    { "mode": "NUMBERS", "text": "Error codes: 400/401/403/404/409/429/500; latency p50=12.4ms, p95=38.9ms, p99=84.2ms." }
+  ]
+}

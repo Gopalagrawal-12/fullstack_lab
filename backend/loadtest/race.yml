@@ -1,0 +1,19 @@
+config:
+  target: "http://localhost:4000"
+  phases:
+    - duration: 30
+      arrivalCount: 50
+  engines:
+    socketio-v3: {}
+scenarios:
+  - name: "50-racer-7-rooms"
+    engine: socketio-v3
+    flow:
+      - emit:
+          channel: "time:ping"
+          data:
+            t0: 1000
+      - emit:
+          channel: "room:quick"
+          data:
+            mode: "QUOTES"
