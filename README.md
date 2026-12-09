@@ -10,7 +10,7 @@ A real-time multiplayer typing arena built with **"The Pit Wall"** motorsport te
 | `<Member 3>` | `<Roll No.>` | `<@github>` | Domain Engine, Testing & Documentation |
 
 ## Live Links
-- Frontend: `http://localhost:5173` *(update with deployed URL if hosted)*
+- Frontend: `<Add Vercel / Frontend URL>`
 - Backend : `https://fullstack-lab-vyjb.onrender.com`
 - Demo video: `<Add demo video link>`
 
@@ -52,12 +52,12 @@ The React client in `frontend/` communicates with the Express + Socket.IO server
    git clone <repo-url>
    cd new_frontend
    ```
-2. **Backend setup & seed (`/backend`)**
+2. **Backend setup (`/backend`)**
    ```bash
    cd backend
    npm install
    cp .env.example .env   # Configure MONGO_URI, JWT secrets, CLIENT_URL=http://localhost:5173
-   npm run seed           # Seeds 63 texts, 10 users, 155+ races, 2 OPEN flags
+   npm run seed           # Seeds texts, sample races, and flags for local development
    npm run dev            # Runs HTTP + Socket.IO server on http://localhost:4000
    ```
 3. **Frontend setup (`/frontend`)**
@@ -69,10 +69,9 @@ The React client in `frontend/` communicates with the Express + Socket.IO server
    npm run dev            # Starts Vite dev server on http://localhost:5173
    ```
 
-## Test Credentials
-- **Admin (Steward)**: `admin@demo.com` / `Admin@123` (`role: ADMIN`)
-- **Racer**: `racer@demo.com` / `Racer@123` (`role: RACER`, `Neha_K`)
-- **Other seeded racers** (password `Racer@123`): `aarav@demo.com`, `vikram@demo.com`, `meera@demo.com`, `kabir@demo.com`, `rohan@demo.com`, `zoya@demo.com`, `dev@demo.com`
+## Subproject Documentation
+- Frontend Guide: [`frontend/README.md`](frontend/README.md) & [`frontend/docs/FRONTEND.md`](frontend/docs/FRONTEND.md)
+- Backend Guide: [`backend/README.md`](backend/README.md) & [`backend/docs/ARCHITECTURE.md`](backend/docs/ARCHITECTURE.md)
 
 ## API Documentation
 - OpenAPI 3.0 Spec: [`backend/docs/openapi.yaml`](backend/docs/openapi.yaml)
