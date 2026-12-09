@@ -14,6 +14,7 @@ import { sendOk } from './utils/response.js';
  */
 export function createBaseApp({ readinessCheck, mountRoutes } = {}) {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(requestIdMiddleware);
   applySecurityMiddlewares(app);
 

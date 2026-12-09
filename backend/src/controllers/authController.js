@@ -4,17 +4,24 @@ import { sendOk } from '../utils/response.js';
 const REFRESH_COOKIE = 'tr_refresh';
 
 function setRefreshCookie(res, token) {
+  const isProd = env.NODE_ENV === 'production';
   res.cookie(REFRESH_COOKIE, token, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: env.NODE_ENV === 'production',
+    sameSite: isProd ? 'none' : 'lax',
+    secure: isProd,
     maxAge: env.REFRESH_TOKEN_TTL_DAYS * 86_400_000,
     path: '/api/v1/auth',
   });
 }
 
 function clearRefreshCookie(res) {
-  res.clearCookie(REFRESH_COOKIE, { path: '/api/v1/auth' });
+  const isProd = env.NODE_ENV === 'production';
+  res.clearCookie(REFRESH_COOKIE, {
+    httpOnly: true,
+    sameSite: isProd ? 'none' : 'lax',
+    secure: isProd,
+    path: '/api/v1/auth',
+  });
 }
 
 export function createAuthController({ authService }) {

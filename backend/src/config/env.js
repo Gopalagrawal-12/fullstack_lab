@@ -48,7 +48,7 @@ export function loadEnv(raw = process.env) {
   return {
     ...env,
     allowedOrigins: env.CLIENT_URL.split(',')
-      .map((s) => s.trim())
+      .map((s) => s.trim().replace(/\/+$/, ''))
       .filter(Boolean),
   };
 }

@@ -3,8 +3,8 @@
  * All external URLs come strictly from Vite env variables (no hard-coded origins in components).
  */
 export const config = {
-  apiUrl: import.meta.env.VITE_API_URL || 'http://localhost:4000/api',
-  socketUrl: import.meta.env.VITE_SOCKET_URL || 'http://localhost:4000',
+  apiUrl: (import.meta.env.VITE_API_URL || 'http://localhost:4000/api/v1').replace(/\/+$/, ''),
+  socketUrl: (import.meta.env.VITE_SOCKET_URL || 'http://localhost:4000').replace(/\/+$/, ''),
   enableDebug: import.meta.env.VITE_ENABLE_DEBUG === 'true',
 
   /** Typing modes supported by the server */

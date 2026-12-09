@@ -11,7 +11,7 @@ A real-time multiplayer typing arena built with **"The Pit Wall"** motorsport te
 
 ## Live Links
 - Frontend: `http://localhost:5173` *(update with deployed URL if hosted)*
-- Backend : `http://localhost:4000/api/v1` *(update with deployed URL if hosted)*
+- Backend : `https://fullstack-lab-vyjb.onrender.com`
 - Demo video: `<Add demo video link>`
 
 ## Tech Stack
